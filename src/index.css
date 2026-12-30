@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+:root,
+[data-storefront] {
+  color-scheme: dark;
+
+  /* Ambani.dev Storefront Tokens */
+  --sf-bg: #0f0c11;
+  --sf-topbar: #151319;
+  --sf-sidebar: #16141a;
+  --sf-panel: #16141a;
+  --sf-surface-1: #121015;
+  --sf-surface-2: #221f28;
+  --sf-surface-3: #25222b;
+  --sf-surface-hover: #302c37;
+  --sf-surface-press: #201d25;
+  --sf-pcard: #1b181f;
+  --sf-hit: #121014;
+  --sf-tile: #18131a;
+  --sf-footer: #110f14;
+
+  --sf-text: #ffffff;
+  --sf-text-2: #edeaf0;
+  --sf-text-3: #cbc7d2;
+  --sf-muted: #8e8a97;
+  --sf-muted-2: #7d7987;
+  --sf-dim: #5e5a67;
+
+  --sf-line: #34303b;
+  --sf-line-soft: rgba(150, 142, 166, 0.2);
+  --sf-line-faint: rgba(255, 255, 255, 0.05);
+
+  --sf-accent: #e28da6;
+  --sf-accent-ink: #1a0e13;
+  --sf-accent-bright: #ff7aa8;
+  --sf-accent-deep: #c96a88;
+  --sf-link: #f9c6d5;
+  --sf-lavender: #c4a3f0;
+  --sf-lavender-surface: #27222f;
+  --sf-grad-brand: linear-gradient(90deg, #e28da6, #c4a3f0);
+
+  --sf-green: #4ade80;
+  --sf-amber: #fbbf24;
+  --sf-danger: #f0654a;
+  --sf-ok: #8ce8b2;
+  --sf-warn: #ffd27a;
+  --sf-bad: #ff9a82;
+
+  --sf-font: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --sf-home-wide: "Special Gothic Expanded One", "Montserrat", sans-serif;
+  --sf-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --sf-announce-h: 37px;
+  --sf-nav-h: 68px;
+  --sf-topbar-h: calc(var(--sf-announce-h) + var(--sf-nav-h));
+  --sf-sidebar-w: 250px;
+  --sf-rail-w: 75px;
+
+  /* Modal / legacy variable mappings */
+  --bg: var(--sf-bg);
+  --bg2: var(--sf-surface-1);
+  --surface: var(--sf-pcard);
+  --surface2: var(--sf-surface-3);
+  --red: var(--sf-accent);
+  --red2: var(--sf-accent-bright);
+  --text: var(--sf-text);
+  --text2: var(--sf-text-3);
+  --muted: var(--sf-muted);
+  --border: var(--sf-line);
+  --green: var(--sf-green);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--sf-bg);
+}
+
+body {
+  background: var(--sf-bg);
+  color: var(--sf-text);
+  font-family: var(--sf-font);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, textarea {
+  font-family: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--sf-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--sf-line);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sf-dim);
+}
+
+/* Display font utility */
+.sf-wide {
+  font-family: var(--sf-home-wide);
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  word-spacing: 0.07em;
+}
+
+/* Storefront container */
+.sf-container {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  width: 100%;
+}
+
+/* Global interactive dot-matrix background */
+.sf-dots {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.sf-dots__base {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(226, 141, 166, 0.9) 0.75px, transparent 0.75px);
+  background-size: 22px 22px;
+  opacity: 0.065;
+}
+
+.sf-dots__window {
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background-image: radial-gradient(circle, rgba(226, 141, 166, 0.95) 0.8px, transparent 0.8px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(circle, black 0%, rgba(0, 0, 0, 0.45) 45%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle, black 0%, rgba(0, 0, 0, 0.45) 45%, transparent 72%);
+  opacity: 0.34;
+  transition: opacity 0.2s ease;
+}
+
+/* Glassmorphism active pill */
+.sf-glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05) 48%, rgba(255, 255, 255, 0.03));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Pink ambient section top divider */
+.sf-pink-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent 12%, rgba(245, 130, 162, 0.55) 50%, transparent 88%);
+}
+
+/* Hero falling snowflakes */
+@keyframes sfSnowFall {
+  0% {
+    transform: translate3d(0, -20px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--flake-op, 0.5);
+  }
+  88% {
+    opacity: var(--flake-op, 0.5);
+  }
+  100% {
+    transform: translate3d(var(--flake-dx, 24px), 440px, 0) rotate(var(--flake-rot, 180deg));
+    opacity: 0;
+  }
+}
+
+.sf-flake {
+  position: absolute;
+  top: -16px;
+  pointer-events: none;
+  animation: sfSnowFall var(--flake-dur, 10s) linear var(--flake-delay, 0s) infinite;
+}
+
+/* Marquee / Cover wall drift */
+@keyframes sfWallDrift {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes sfWallDriftReverse {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Support chat bubble loop */
+@keyframes sfChatFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Responsive layout adjustments */
+@media (max-width: 1100px) {
+  :root, [data-storefront] {
+    --sf-sidebar-w: 0px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root, [data-storefront] {
+    --sf-nav-h: 56px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
